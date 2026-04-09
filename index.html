@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — Manhattan Mental Health Counseling</title>
+<meta name="description" content="Join Manhattan Mental Health Counseling. Full-time online therapy positions for licensed clinicians in New York State. Comprehensive benefits, six-figure earning potential, and a clinical environment that makes you better.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  font-family: 'Archivo', sans-serif;
+  color: #2B2B2B;
+  background: #FFFFFF;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+
+/* ========== CUSTOM CURSOR ========== */
+.cursor-dot,
+.cursor-outline {
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 99999;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: #A1E681;
+  transform: translate(-50%, -50%);
+}
+.cursor-outline {
+  width: 40px; height: 40px;
+  border: 1.5px solid rgba(161, 230, 129, 0.6);
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, opacity 0.3s ease;
+}
+.cursor-outline.hover {
+  width: 60px; height: 60px;
+  border-color: #A1E681;
+}
+@media (pointer: coarse) {
+  .cursor-dot, .cursor-outline { display: none !important; }
+}
+
+/* ========== GRAIN OVERLAY ========== */
+.grain {
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ========== NAVIGATION ========== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+  background: rgba(0, 37, 22, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.nav.visible { transform: translateY(0); }
+.nav-logo {
+  font-family: 'Bitter', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  background: #A1E681;
+  color: #1E4129;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 100px;
+  letter-spacing: 0.02em;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.nav-cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(161, 230, 129, 0.3);
+}
+
+/* ========== HERO ========== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #002516;
+  padding: 8rem 2rem 6rem;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 60vw; height: 60vw;
+  max-width: 800px; max-height: 800px;
+  background: radial-gradient(circle, rgba(161, 230, 129, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%; left: -15%;
+  width: 50vw; height: 50vw;
+  max-width: 600px; max-height: 600px;
+  background: radial-gradient(circle, rgba(30, 65, 41, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.hero-headline {
+  font-family: 'Bitter', serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1.05;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+.hero-headline .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.hero-subtext {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 750px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-secondary {
+  font-family: 'Bitter', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.6;
+  color: #A1E681;
+  max-width: 700px;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-details {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: #A1E681;
+  color: #1E4129;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-cta:hover {
+  transform: scale(1.06) translateY(0) !important;
+  box-shadow: 0 8px 40px rgba(161, 230, 129, 0.35);
+}
+.hero-cta .arrow {
+  transition: transform 0.3s ease;
+}
+.hero-cta:hover .arrow { transform: translateX(4px); }
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  z-index: 2;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(161, 230, 129, 0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ========== SECTION BASE ========== */
+.section {
+  padding: clamp(5rem, 10vw, 9rem) 2rem;
+  position: relative;
+}
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-bg-cream { background: #EFFAF3; }
+.section-bg-white { background: #FFFFFF; }
+.section-bg-dark { background: #002516; color: #FFFFFF; }
+.section-heading {
+  font-family: 'Bitter', serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  color: #1E4129;
+}
+.section-bg-dark .section-heading { color: #FFFFFF; }
+.section-intro {
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.75;
+  color: #2B2B2B;
+  max-width: 700px;
+  margin-bottom: 3.5rem;
+}
+.section-bg-dark .section-intro { color: rgba(255, 255, 255, 0.8); }
+
+/* ========== LABEL / EYEBROW ========== */
+.section-label {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #A1E681;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1.5px;
+  background: #A1E681;
+}
+.section-bg-cream .section-label::before,
+.section-bg-white .section-label::before {
+  background: #1E4129;
+}
+
+/* ========== WHY CLINICIANS STAY CARDS ========== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 768px) {
+  .cards-grid { grid-template-columns: 1fr; }
+}
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(161, 230, 129, 0.12);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, #A1E681, rgba(161, 230, 129, 0));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  border-color: rgba(161, 230, 129, 0.3);
+}
+.card:hover::before { opacity: 1; }
+.card-number {
+  font-family: 'Bitter', serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: rgba(161, 230, 129, 0.1);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.card-title {
+  font-family: 'Bitter', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #FFFFFF;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.card-body {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========== BENEFITS GRID ========== */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+@media (max-width: 1024px) {
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .benefits-grid { grid-template-columns: 1fr; }
+}
+.benefit-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(30, 65, 41, 0.08);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  position: relative;
+}
+.benefit-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(30, 65, 41, 0.08);
+}
+.benefit-icon {
+  width: 48px; height: 48px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(161, 230, 129, 0.15);
+  border-radius: 14px;
+  color: #1E4129;
+}
+.benefit-icon svg { width: 24px; height: 24px; }
+.benefit-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #2B2B2B;
+}
+
+/* ========== WHO THRIVES ========== */
+.thrives-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.8;
+  color: #2B2B2B;
+  max-width: 750px;
+}
+.thrives-text p + p { margin-top: 1.5rem; }
+.thrives-accent {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #A1E681, rgba(161, 230, 129, 0.2));
+  border-radius: 3px;
+  margin-bottom: 2.5rem;
+}
+
+/* ========== REQUIREMENTS & ROLE ========== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+@media (max-width: 768px) {
+  .two-col { grid-template-columns: 1fr; gap: 3rem; }
+}
+.req-list, .role-list { list-style: none; }
+.req-list li, .role-list li {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(30, 65, 41, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.req-list li:last-child, .role-list li:last-child { border-bottom: none; }
+.list-marker {
+  flex-shrink: 0;
+  width: 6px; height: 6px;
+  background: #A1E681;
+  border-radius: 50%;
+  margin-top: 0.55rem;
+}
+.req-note {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 1.5rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(161, 230, 129, 0.3);
+}
+.col-heading {
+  font-family: 'Bitter', serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #FFFFFF;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.col-heading-icon {
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(161, 230, 129, 0.15);
+  border-radius: 10px;
+}
+.col-heading-icon svg { width: 18px; height: 18px; stroke: #A1E681; fill: none; }
+
+/* ========== ABOUT ========== */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .about-content { grid-template-columns: 1fr; gap: 2rem; }
+}
+.about-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  color: #2B2B2B;
+}
+.about-text p + p { margin-top: 1.5rem; }
+.about-stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.about-stat {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 1.75rem;
+  border: 1px solid rgba(30, 65, 41, 0.06);
+}
+.about-stat-number {
+  font-family: 'Bitter', serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #1E4129;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.about-stat-label {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(43, 43, 43, 0.6);
+  font-weight: 500;
+}
+
+/* ========== FINAL CTA ========== */
+.final-cta {
+  text-align: center;
+  padding: clamp(6rem, 12vw, 10rem) 2rem;
+  background: #002516;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw; height: 80vw;
+  max-width: 900px; max-height: 900px;
+  background: radial-gradient(circle, rgba(161, 230, 129, 0.06) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.final-cta-heading {
+  font-family: 'Bitter', serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+.final-cta-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+.final-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 3rem;
+  background: #A1E681;
+  color: #1E4129;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 100px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+.final-cta-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 40px rgba(161, 230, 129, 0.35);
+}
+.final-cta-secondary {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+.final-cta-secondary:hover { color: #A1E681; }
+
+/* ========== FOOTER ========== */
+.footer {
+  background: #001a10;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(161, 230, 129, 0.08);
+}
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand {
+  font-family: 'Bitter', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.footer-info {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer-divider {
+  width: 4px; height: 4px;
+  background: rgba(161, 230, 129, 0.3);
+  border-radius: 50%;
+}
+
+/* ========== REVEAL ANIMATIONS ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot, .cursor-outline { display: none !important; }
+  .scroll-line { animation: none; }
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-headline .word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-subtext, .hero-secondary, .hero-details, .hero-cta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ========== MISC ========== */
+::selection {
+  background: rgba(161, 230, 129, 0.34);
+  color: #002516;
+}
+:focus-visible {
+  outline: 2px solid #A1E681;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Dark section list colors */
+.section-bg-dark .req-list li,
+.section-bg-dark .role-list li {
+  color: rgba(255,255,255,0.85);
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+</style>
+</head>
+<body>
+
+<!-- Grain Overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-outline" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <span class="nav-logo">Manhattan Mental Health Counseling</span>
+  <a href="#apply" class="nav-cta">Apply Now <span aria-hidden="true">→</span></a>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <h1 class="hero-headline" aria-label="Where Good Clinicians Become Great Ones.">
+      Where Good Clinicians Become Great Ones.
+    </h1>
+    <p class="hero-subtext">
+      We are building an online therapy practice where clinical quality is the operating system, not an afterthought. Over 80 licensed clinicians across New York State, a full administrative infrastructure behind every therapist, and a culture where your colleagues make you sharper every week.
+    </p>
+    <p class="hero-secondary">
+      If you want to do the best clinical work of your career, surrounded by people who hold that same standard, this is the place.
+    </p>
+    <p class="hero-details">
+      Full-time · Online therapy only · Comprehensive benefits · Remote from anywhere in New York State
+    </p>
+    <a href="#apply" class="hero-cta">
+      Apply Now <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- Why Clinicians Stay -->
+<section class="section section-bg-dark" id="why-stay">
+  <div class="section-inner">
+    <div class="section-label reveal">Why Clinicians Choose MMHC</div>
+    <h2 class="section-heading reveal" style="color:#FFFFFF;">Why Clinicians Stay Here</h2>
+    <p class="section-intro reveal">
+      Six-figure earning potential for clinicians who commit to a full caseload. That matters. But the reason people stay is the clinical environment.
+    </p>
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="card-number" aria-hidden="true">01</div>
+        <h3 class="card-title">Your time goes to therapy.</h3>
+        <p class="card-body">Billing, credentialing, client acquisition, scheduling support: a dedicated ops team handles all of it. You focus on clients.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-number" aria-hidden="true">02</div>
+        <h3 class="card-title">AI-powered documentation that works for you.</h3>
+        <p class="card-body">The tool handles formatting and structure. It does not touch your clinical judgment, your conceptualization, or your notes. You do the thinking. The system handles the admin around it.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-number" aria-hidden="true">03</div>
+        <h3 class="card-title">Peer consultation that actually changes how you practice.</h3>
+        <p class="card-body">Weekly. Structured. Your colleagues challenge your case conceptualization and push back when your thinking gets lazy. This is where clinicians here say they grow the most.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-number" aria-hidden="true">04</div>
+        <h3 class="card-title">A real path from clinician to clinical supervisor.</h3>
+        <p class="card-body">Eligible clinicians supervise limited permit holders with additional compensation. You grow inside this practice, not out of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section class="section section-bg-cream" id="benefits">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:#1E4129;">What We Offer</div>
+    <h2 class="section-heading reveal">Benefits</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <p class="benefit-text">Full-time position with comprehensive benefits</p>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <p class="benefit-text">Health insurance, including outpatient mental health coverage</p>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <p class="benefit-text">Dental coverage</p>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/></svg>
+        </div>
+        <p class="benefit-text">Vision coverage</p>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <p class="benefit-text">Retirement benefits</p>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <p class="benefit-text">Six-figure earning potential</p>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <p class="benefit-text">Ongoing training groups and practical clinical workshops</p>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E4129" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="benefit-text">Access to specialized modalities across the team, including EMDR</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Who Thrives Here -->
+<section class="section section-bg-white" id="who-thrives">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:#1E4129;">The Ideal Candidate</div>
+    <h2 class="section-heading reveal">Who Thrives Here</h2>
+    <div class="thrives-accent reveal"></div>
+    <div class="thrives-text">
+      <p class="reveal">You carry a full caseload and you want to. You show up to consultation prepared because you genuinely want the feedback. Your outcomes get measured and you welcome that because you know measurement makes you better.</p>
+      <p class="reveal">You want to become a stronger therapist next year than you are right now, and you want to work alongside people who hold themselves to that same bar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Requirements & What the Role Looks Like -->
+<section class="section section-bg-dark" id="requirements">
+  <div class="section-inner">
+    <div class="two-col">
+      <div>
+        <div class="col-heading reveal-left">
+          <span class="col-heading-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+          Requirements
+        </div>
+        <ul class="req-list">
+          <li class="reveal-left"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>Licensed Mental Health Counselor (LMHC) in New York State</li>
+          <li class="reveal-left"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>Master's degree in mental health counseling</li>
+          <li class="reveal-left"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>Strong clinical skills in individual psychotherapy with adults</li>
+          <li class="reveal-left"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>Clear writing, solid organizational habits, and reliable follow-through</li>
+          <li class="reveal-left"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>LMHC-D is a plus</li>
+        </ul>
+        <p class="req-note reveal-left">Experience integrating mindfulness with psychotherapy is valued but not required.</p>
+      </div>
+      <div>
+        <div class="col-heading reveal-right">
+          <span class="col-heading-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          What the Role Looks Like
+        </div>
+        <ul class="role-list">
+          <li class="reveal-right"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>Full-time caseload of individual adult clients via online therapy</li>
+          <li class="reveal-right"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>Intake assessments and session documentation (SOAP notes, supported by AI tools)</li>
+          <li class="reveal-right"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>You own your schedule: manage openings and cancellations through our platform</li>
+          <li class="reveal-right"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>Weekly peer consultation and ongoing clinical training</li>
+          <li class="reveal-right"><span class="list-marker" style="background:#A1E681;" aria-hidden="true"></span>All sessions from a private, quiet, professional space</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section section-bg-cream" id="about">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:#1E4129;">Our Practice</div>
+    <h2 class="section-heading reveal">About Manhattan Mental Health Counseling</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p class="reveal">Over 80 licensed clinicians. In-network with major insurance plans. Serving adults across New York State dealing with anxiety, depression, trauma, LGBTQ+ concerns, self-esteem, work stress, and relationship difficulties.</p>
+        <p class="reveal">We believe access to excellent therapy should not depend on income. That belief drives how we hire, how we train, and how we hold ourselves accountable to clinical outcomes.</p>
+      </div>
+      <div class="about-stat-block">
+        <div class="about-stat reveal-right">
+          <div class="about-stat-number">80+</div>
+          <div class="about-stat-label">Licensed clinicians</div>
+        </div>
+        <div class="about-stat reveal-right">
+          <div class="about-stat-number">NYS</div>
+          <div class="about-stat-label">Serving adults statewide</div>
+        </div>
+        <div class="about-stat reveal-right">
+          <div class="about-stat-number">100%</div>
+          <div class="about-stat-label">Online therapy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta" id="apply">
+  <h2 class="final-cta-heading reveal">Ready to do the best clinical work of your career?</h2>
+  <p class="final-cta-text reveal">We are growing deliberately and looking for clinicians who hold themselves to a high standard. If that sounds like you, we want to hear from you.</p>
+  <a href="#apply" class="final-cta-btn reveal">Apply Now <span aria-hidden="true">→</span></a>
+  <a href="/limited-permit-mental-health-counseling-jobs-nyc/" class="final-cta-secondary reveal">Looking for a limited permit position? Apply here →</a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <span class="footer-brand">Manhattan Mental Health Counseling</span>
+    <div class="footer-info">
+      <span>212-960-8626</span>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <span>Online Therapy · New York State</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts: Lenis, GSAP, ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+<script>
+(function() {
+  'use strict';
+
+  // ========== CHECK REDUCED MOTION ==========
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ========== LENIS SMOOTH SCROLL ==========
+  let lenis;
+  if (!prefersReducedMotion) {
+    lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      touchMultiplier: 2,
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    // Sync GSAP with Lenis
+    gsap.ticker.add((time) => { if (lenis) lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // ========== SMOOTH ANCHOR SCROLL ==========
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        if (lenis) {
+          lenis.scrollTo(target, { offset: 0 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  // ========== CUSTOM CURSOR ==========
+  const cursorDot = document.querySelector('.cursor-dot');
+  const cursorOutline = document.querySelector('.cursor-outline');
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches && cursorDot && cursorOutline) {
+    let mouseX = 0, mouseY = 0;
+    let outlineX = 0, outlineY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+      cursorDot.style.opacity = '1';
+      cursorOutline.style.opacity = '1';
+    });
+
+    function animateCursor() {
+      outlineX += (mouseX - outlineX) * 0.12;
+      outlineY += (mouseY - outlineY) * 0.12;
+      cursorOutline.style.left = outlineX + 'px';
+      cursorOutline.style.top = outlineY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Hover effect on interactive elements
+    const hoverTargets = document.querySelectorAll('a, button, .card, .benefit-item');
+    hoverTargets.forEach(el => {
+      el.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+    });
+  }
+
+  // ========== NAVIGATION VISIBILITY ==========
+  const nav = document.querySelector('.nav');
+  const hero = document.querySelector('.hero');
+  if (nav && hero) {
+    ScrollTrigger.create({
+      trigger: hero,
+      start: 'bottom top+=100',
+      onEnter: () => nav.classList.add('visible'),
+      onLeaveBack: () => nav.classList.remove('visible'),
+    });
+  }
+
+  // ========== HERO ANIMATIONS ==========
+  if (!prefersReducedMotion) {
+    // Split headline into words
+    const headline = document.querySelector('.hero-headline');
+    if (headline) {
+      const text = headline.getAttribute('aria-label') || headline.textContent;
+      headline.innerHTML = text.split(' ').map(word => 
+        `<span class="word">${word}</span>`
+      ).join(' ');
+
+      const words = headline.querySelectorAll('.word');
+      const heroTl = gsap.timeline({ delay: 0.3 });
+
+      heroTl.to(words, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.06,
+        ease: 'power3.out',
+      });
+
+      heroTl.to('.hero-subtext', {
+        opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+      }, '-=0.3');
+
+      heroTl.to('.hero-secondary', {
+        opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+      }, '-=0.5');
+
+      heroTl.to('.hero-details', {
+        opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
+      }, '-=0.5');
+
+      heroTl.to('.hero-cta', {
+        opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
+      }, '-=0.4');
+
+      heroTl.to('.hero-scroll-indicator', {
+        opacity: 0.6, duration: 1, ease: 'power2.out',
+      }, '-=0.2');
+    }
+
+    // ========== SCROLL REVEAL ANIMATIONS ==========
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Standard reveals
+    gsap.utils.toArray('.reveal').forEach((el) => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+      });
+    });
+
+    // Left reveals
+    gsap.utils.toArray('.reveal-left').forEach((el) => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+        opacity: 1,
+        x: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+      });
+    });
+
+    // Right reveals
+    gsap.utils.toArray('.reveal-right').forEach((el) => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+        opacity: 1,
+        x: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+      });
+    });
+
+    // Stagger cards
+    const cardsGrid = document.querySelector('.cards-grid');
+    if (cardsGrid) {
+      gsap.to('.cards-grid .card', {
+        scrollTrigger: {
+          trigger: cardsGrid,
+          start: 'top 80%',
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out',
+      });
+    }
+
+    // Stagger benefits
+    const benefitsGrid = document.querySelector('.benefits-grid');
+    if (benefitsGrid) {
+      gsap.to('.benefits-grid .benefit-item', {
+        scrollTrigger: {
+          trigger: benefitsGrid,
+          start: 'top 80%',
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+      });
+    }
+
+    // Parallax on hero glow
+    gsap.to('.hero::before', {
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1,
+      },
+      y: -100,
+      ease: 'none',
+    });
+
+  } else {
+    // Reduced motion: show everything immediately
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+    document.querySelectorAll('.hero-headline .word, .hero-subtext, .hero-secondary, .hero-details, .hero-cta, .hero-scroll-indicator').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+
+  // ========== MAGNETIC BUTTON EFFECT ==========
+  if (!prefersReducedMotion) {
+    const magneticBtns = document.querySelectorAll('.hero-cta, .final-cta-btn, .nav-cta');
+    magneticBtns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.04)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
