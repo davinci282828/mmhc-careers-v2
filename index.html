@@ -764,70 +764,108 @@ ul, ol { list-style: none; }
   font-weight: 500;
 }
 
-/* ========== JOIN US / CTA SECTION ========== */
-.join-section {
-  text-align: center;
-  padding: clamp(6rem, 12vw, 10rem) 2rem;
+/* ========== APPLICATION FORM ========== */
+.apply-section {
+  padding: clamp(5rem, 10vw, 8rem) 2rem;
   background: #FFFFFF;
   position: relative;
-  overflow: hidden;
 }
-.join-inner {
-  max-width: 700px;
+.apply-inner {
+  max-width: 650px;
   margin: 0 auto;
-  position: relative;
-  z-index: 2;
 }
-.join-heading {
+.apply-heading {
   font-family: 'Bitter', serif;
   font-weight: 700;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: #1E4129;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
 }
-.join-text {
+.apply-subtext {
   font-family: 'Archivo', sans-serif;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-size: 1.05rem;
   line-height: 1.7;
   color: #2B2B2B;
-  margin-bottom: 1rem;
-}
-.join-subtext {
-  font-family: 'Archivo', sans-serif;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  line-height: 1.7;
-  color: rgba(43, 43, 43, 0.7);
   margin-bottom: 2.5rem;
+  max-width: 600px;
 }
-.join-cta {
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.apply-label {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #2B2B2B;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.apply-label .required {
+  color: #e53935;
+}
+.apply-input,
+.apply-textarea {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid rgba(30, 65, 41, 0.15);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #2B2B2B;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  width: 100%;
+}
+.apply-input::placeholder,
+.apply-textarea::placeholder {
+  color: rgba(43, 43, 43, 0.35);
+}
+.apply-input:focus,
+.apply-textarea:focus {
+  border-color: #A1E681;
+  box-shadow: 0 0 0 3px rgba(161, 230, 129, 0.15);
+}
+.apply-textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.apply-submit {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1.1rem 3rem;
+  justify-content: center;
+  padding: 1rem 3rem;
   background: #A1E681;
   color: #1E4129;
   font-family: 'Archivo', sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
-  border-radius: 100px;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 6px;
   cursor: pointer;
   border: none;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-self: flex-start;
+  margin-top: 0.5rem;
 }
-.join-cta:hover {
-  transform: scale(1.06);
-  box-shadow: 0 8px 40px rgba(161, 230, 129, 0.35);
+.apply-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(161, 230, 129, 0.35);
 }
-.join-secondary {
+.apply-secondary {
   display: block;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.95rem;
   color: rgba(43, 43, 43, 0.5);
   transition: color 0.3s ease;
 }
-.join-secondary:hover { color: #1E4129; }
+.apply-secondary:hover { color: #1E4129; }
 
 /* ========== FOOTER (MMHC STANDARD) ========== */
 .footer {
@@ -1575,14 +1613,47 @@ ul, ol { list-style: none; }
   </div>
 </section>
 
-<!-- Join Us -->
-<section class="join-section" id="contact-now">
-  <div class="join-inner">
-    <h2 class="join-heading reveal">Ready to do the best clinical work of your career?</h2>
-    <p class="join-text reveal">We are growing deliberately and looking for clinicians who hold themselves to a high standard. If that sounds like you, we want to hear from you.</p>
-    <p class="join-subtext reveal">Interested in joining Manhattan Mental Health Counseling? We're building a multidisciplinary and compassionate therapy practice and we'd love for you to join.</p>
-    <a href="https://manhattanmentalhealthcounseling.com/contact/" class="join-cta reveal">Get In Touch <span aria-hidden="true">→</span></a>
-    <a href="https://manhattanmentalhealthcounseling.com/limited-permit-mental-health-counseling-jobs-nyc/" class="join-secondary reveal">Looking for a limited permit position? Apply here →</a>
+<!-- Application Form -->
+<section class="apply-section" id="contact-now">
+  <div class="apply-inner">
+    <h2 class="apply-heading reveal">Ready to do the best clinical work of your career?</h2>
+    <p class="apply-subtext reveal">We are growing deliberately and looking for clinicians who hold themselves to a high standard. If that sounds like you, we want to hear from you.</p>
+    <form class="apply-form reveal">
+      <label class="apply-label">
+        Full Name <span class="required">*</span>
+        <input type="text" class="apply-input" placeholder="Type your name" required>
+      </label>
+      <label class="apply-label">
+        Email <span class="required">*</span>
+        <input type="email" class="apply-input" placeholder="Type your email" required>
+      </label>
+      <label class="apply-label">
+        Phone <span class="required">*</span>
+        <input type="tel" class="apply-input" placeholder="Type your phone number" required>
+      </label>
+      <label class="apply-label">
+        License Received <span class="required">*</span>
+        <input type="text" class="apply-input" required>
+      </label>
+      <label class="apply-label">
+        Years in practice <span class="required">*</span>
+        <input type="text" class="apply-input" required>
+      </label>
+      <label class="apply-label">
+        Specialty <span class="required">*</span>
+        <input type="text" class="apply-input" required>
+      </label>
+      <label class="apply-label">
+        How did you hear about us? <span class="required">*</span>
+        <input type="text" class="apply-input" required>
+      </label>
+      <label class="apply-label">
+        Message (Tell us a little about yourself, your experience, and what you are looking for) <span class="required">*</span>
+        <textarea class="apply-textarea" required></textarea>
+      </label>
+      <button type="submit" class="apply-submit">Submit</button>
+    </form>
+    <a href="https://manhattanmentalhealthcounseling.com/limited-permit-mental-health-counseling-jobs-nyc/" class="apply-secondary reveal">Looking for a limited permit position? Apply here →</a>
   </div>
 </section>
 
@@ -1930,7 +2001,7 @@ ul, ol { list-style: none; }
 
   // ========== MAGNETIC BUTTON EFFECT ==========
   if (!prefersReducedMotion) {
-    const magneticBtns = document.querySelectorAll('.hero-cta, .join-cta, .nav-cta-btn');
+    const magneticBtns = document.querySelectorAll('.hero-cta, .apply-submit, .nav-cta-btn');
     magneticBtns.forEach(btn => {
       btn.addEventListener('mousemove', (e) => {
         const rect = btn.getBoundingClientRect();
