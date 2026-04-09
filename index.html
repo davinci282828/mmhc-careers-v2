@@ -94,30 +94,159 @@ ul, ol { list-style: none; }
   background-size: 256px 256px;
 }
 
-/* ========== NAVIGATION ========== */
-.nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
+/* ========== SITE HEADER (MMHC STANDARD) ========== */
+.site-header {
+  position: relative;
   z-index: 1000;
-  padding: 1rem 2rem;
+}
+
+/* Top Bar */
+.top-bar {
+  background: #002516;
+  padding: 0.5rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transform: translateY(-100%);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
-  background: rgba(0, 37, 22, 0.92);
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+  border-bottom: 1px solid rgba(161,230,129,0.08);
+}
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.top-bar-social {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.top-bar-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.2s ease;
+}
+.top-bar-social a:hover { color: #A1E681; }
+.top-bar-social svg { width: 14px; height: 14px; fill: currentColor; }
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.top-bar-right a {
+  color: #A1E681;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.top-bar-right a:hover { color: #FFFFFF; }
+@media (max-width: 640px) {
+  .top-bar-left span { display: none; }
+}
+
+/* Main Nav */
+.main-nav {
+  background: #002516;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  transition: height 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.main-nav.sticky {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1001;
+  height: 64px;
+  background: rgba(0, 37, 22, 0.97);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
 }
-.nav.visible { transform: translateY(0); }
-.nav-logo {
-  font-family: 'Bitter', serif;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: #FFFFFF;
-  letter-spacing: -0.01em;
+.nav-logo-link {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
-.nav-cta {
+.nav-logo-img {
+  height: 40px;
+  width: auto;
+  transition: height 0.3s ease;
+}
+.main-nav.sticky .nav-logo-img { height: 32px; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+}
+.nav-links > li {
+  position: relative;
+}
+.nav-links > li > a {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.nav-links > li > a:hover { color: #A1E681; }
+.nav-links > li > a .chevron {
+  width: 10px; height: 10px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  transition: transform 0.2s ease;
+}
+.nav-links > li:hover > a .chevron { transform: rotate(180deg); }
+
+/* Dropdowns */
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #001a10;
+  border: 1px solid rgba(161,230,129,0.1);
+  border-radius: 12px;
+  padding: 0.5rem 0;
+  min-width: 220px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  list-style: none;
+}
+.nav-links > li:hover > .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-dropdown li a {
+  display: block;
+  padding: 0.6rem 1.25rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.75);
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.nav-dropdown li a:hover {
+  background: rgba(161,230,129,0.08);
+  color: #A1E681;
+}
+
+/* Nav CTA */
+.nav-cta-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -131,11 +260,77 @@ ul, ol { list-style: none; }
   letter-spacing: 0.02em;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   cursor: pointer;
+  white-space: nowrap;
 }
-.nav-cta:hover {
+.nav-cta-btn:hover {
   transform: scale(1.05);
   box-shadow: 0 4px 20px rgba(161, 230, 129, 0.3);
 }
+
+/* Mobile Nav Toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #FFFFFF;
+  margin: 5px 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+@media (max-width: 1024px) {
+  .nav-links {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #002516;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 5rem 2rem 2rem;
+    gap: 0;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+    z-index: 1002;
+  }
+  .nav-links.open { transform: translateX(0); }
+  .nav-links > li > a {
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0 0 0 1rem;
+    display: none;
+  }
+  .nav-links > li.dropdown-open > .nav-dropdown { display: block; }
+  .nav-dropdown li a {
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+  .nav-toggle { display: block; z-index: 1003; }
+  .nav-cta-desktop { display: none; }
+}
+.nav-spacer {
+  height: 0;
+  transition: height 0.3s ease;
+}
+.nav-spacer.active { height: 64px; }
 
 /* ========== HERO ========== */
 .hero {
@@ -145,7 +340,7 @@ ul, ol { list-style: none; }
   flex-direction: column;
   justify-content: center;
   background: #002516;
-  padding: 8rem 2rem 6rem;
+  padding: 4rem 2rem 6rem;
   overflow: hidden;
 }
 .hero::before {
@@ -556,116 +751,244 @@ ul, ol { list-style: none; }
   font-weight: 500;
 }
 
-/* ========== FINAL CTA ========== */
-.final-cta {
-  text-align: center;
-  padding: clamp(6rem, 12vw, 10rem) 2rem;
-  background: #002516;
-  color: #FFFFFF;
+/* ========== CONTACT FORM ========== */
+.contact-section {
+  padding: clamp(5rem, 10vw, 8rem) 2rem;
+  background: #FFFFFF;
   position: relative;
-  overflow: hidden;
 }
-.final-cta::before {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 80vw; height: 80vw;
-  max-width: 900px; max-height: 900px;
-  background: radial-gradient(circle, rgba(161, 230, 129, 0.06) 0%, transparent 60%);
-  border-radius: 50%;
-  pointer-events: none;
+.contact-inner {
+  max-width: 800px;
+  margin: 0 auto;
 }
-.final-cta-heading {
+.contact-heading {
   font-family: 'Bitter', serif;
   font-weight: 700;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
-  max-width: 700px;
-  margin: 0 auto 1.5rem;
-  position: relative;
-  z-index: 2;
+  color: #1E4129;
+  margin-bottom: 0.75rem;
 }
-.final-cta-text {
+.contact-subtext {
   font-family: 'Archivo', sans-serif;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-size: 1.05rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.75);
+  color: #2B2B2B;
+  margin-bottom: 2.5rem;
   max-width: 600px;
-  margin: 0 auto 2.5rem;
-  position: relative;
-  z-index: 2;
 }
-.final-cta-btn {
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+@media (max-width: 640px) {
+  .contact-form { grid-template-columns: 1fr; }
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.form-group.full-width { grid-column: 1 / -1; }
+.form-label {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1E4129;
+  letter-spacing: 0.02em;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid rgba(30, 65, 41, 0.15);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #2B2B2B;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: #A1E681;
+  box-shadow: 0 0 0 3px rgba(161, 230, 129, 0.15);
+}
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolyline points='2 4 6 8 10 4' fill='none' stroke='%231E4129' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+.form-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.5rem;
+}
+.form-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.9rem;
+  color: #2B2B2B;
+  cursor: pointer;
+}
+.form-checkbox-label input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: #A1E681;
+  cursor: pointer;
+}
+.form-disclaimer {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(43, 43, 43, 0.5);
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}
+.form-submit {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
-  padding: 1.1rem 3rem;
+  padding: 1rem 3rem;
   background: #A1E681;
   color: #1E4129;
   font-family: 'Archivo', sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   border-radius: 100px;
   cursor: pointer;
   border: none;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-  position: relative;
-  z-index: 2;
+  margin-top: 0.5rem;
 }
-.final-cta-btn:hover {
-  transform: scale(1.06);
+.form-submit:hover {
+  transform: scale(1.04);
   box-shadow: 0 8px 40px rgba(161, 230, 129, 0.35);
 }
-.final-cta-secondary {
-  display: block;
-  margin-top: 1.5rem;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.5);
-  transition: color 0.3s ease;
-  position: relative;
-  z-index: 2;
-}
-.final-cta-secondary:hover { color: #A1E681; }
 
-/* ========== FOOTER ========== */
+/* ========== FOOTER (MMHC STANDARD) ========== */
 .footer {
   background: #001a10;
-  padding: 2.5rem 2rem;
-  text-align: center;
+  padding: 0;
   border-top: 1px solid rgba(161, 230, 129, 0.08);
 }
-.footer-content {
+.footer-inner {
   max-width: 1100px;
   margin: 0 auto;
+  padding: 3.5rem 2rem 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+.footer-col {}
+.footer-brand {
+  font-family: 'Bitter', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+.footer-address {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+.footer-contact-line {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 0.25rem;
+}
+.footer-phone {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #A1E681;
+  transition: color 0.2s ease;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.footer-phone:hover { color: #FFFFFF; }
+.footer-hours {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+.footer-heading {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #A1E681;
+  margin-bottom: 1rem;
+}
+.footer-links {
+  list-style: none;
+}
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  transition: color 0.2s ease;
+}
+.footer-links a:hover { color: #FFFFFF; }
+.footer-social {
+  display: flex;
+  gap: 0.75rem;
+}
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  color: rgba(255,255,255,0.5);
+  transition: color 0.2s ease;
+}
+.footer-social a:hover { color: #A1E681; }
+.footer-social svg { width: 18px; height: 18px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-}
-.footer-brand {
-  font-family: 'Bitter', serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-.footer-info {
   font-family: 'Archivo', sans-serif;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+.footer-bottom-links {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: 1.5rem;
 }
-.footer-divider {
-  width: 4px; height: 4px;
-  background: rgba(161, 230, 129, 0.3);
-  border-radius: 50%;
+.footer-bottom-links a {
+  color: rgba(255,255,255,0.35);
+  transition: color 0.2s ease;
 }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
 
 /* ========== TESTIMONIALS ========== */
 .testimonials-grid {
@@ -897,11 +1220,84 @@ ul, ol { list-style: none; }
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-outline" aria-hidden="true"></div>
 
-<!-- Navigation -->
-<nav class="nav" role="navigation" aria-label="Main navigation">
-  <span class="nav-logo">Manhattan Mental Health Counseling</span>
-  <a href="#apply" class="nav-cta">Apply Now <span aria-hidden="true">→</span></a>
-</nav>
+<!-- Site Header -->
+<header class="site-header">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="top-bar-social">
+        <a href="https://www.facebook.com/profile.php?id=100091266084293" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/channel/UC2IWeJd2PQlfubznnG8SMWg" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/manhattanmentalhealth/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+      </div>
+      <span>Your Mental Health Matters - Call Us</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="tel:2129608626">212-960-8626</a>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="main-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <a href="https://manhattanmentalhealthcounseling.com" class="nav-logo-link">
+      <img src="https://manhattanmentalhealthcounseling.com/wp-content/uploads/2024/10/MMHC-Logo-Light.svg" alt="Manhattan Mental Health Counseling" class="nav-logo-img" onerror="this.onerror=null;this.style.display='none';this.parentElement.innerHTML='<span style=\'font-family:Bitter,serif;font-weight:700;font-size:1.1rem;color:#fff\'>Manhattan Mental Health Counseling</span>'">
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li>
+        <a href="#">About Us <svg class="chevron" viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></a>
+        <ul class="nav-dropdown">
+          <li><a href="https://manhattanmentalhealthcounseling.com/about-us/">About Us</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/meet-all-therapists/">Meet The Team</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/meet-the-founders/">Meet The Founders</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/why-choose-online-therapy/">Why Choose Online Therapy?</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://manhattanmentalhealthcounseling.com/insurance/">Insurance <svg class="chevron" viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></a>
+        <ul class="nav-dropdown">
+          <li><a href="https://manhattanmentalhealthcounseling.com/healthfirst-therapists/">Healthfirst</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/united-healthcare-therapists/">United Healthcare</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/cigna-therapists-therapy-for-cigna-members/">Cigna</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/psychotherapy-for-aetna-members-new-york/">Aetna</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/molina-healthcare-therapist/">Molina Healthcare</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/affinity-therapy/">Affinity</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/medicare-advantage-online-therapy-in-new-york/">Medicare Advantage</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Services <svg class="chevron" viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></a>
+        <ul class="nav-dropdown">
+          <li><a href="https://manhattanmentalhealthcounseling.com/online-therapy-telehealth-psychotherapy/">Online Therapy</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/anxiety-therapist-in-new-york/">Anxiety Therapy</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/depression-therapist-in-new-york-2/">Depression Therapy</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/work-stress-therapy-therapist-for-work-stress/">Work Stress Therapy</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/emdr-therapy-in-new-york/">EMDR Therapy</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/dbt-therapy-nyc/">DBT Therapy</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://manhattanmentalhealthcounseling.com/blog/">Blog</a>
+      </li>
+      <li>
+        <a href="https://manhattanmentalhealthcounseling.com/contact/">Contact</a>
+      </li>
+    </ul>
+
+    <a href="https://manhattanmentalhealthcounseling.com/contact/" class="nav-cta-btn nav-cta-desktop">Start Therapy Now</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+<div class="nav-spacer" id="navSpacer"></div>
 
 <!-- Hero -->
 <header class="hero" id="top">
@@ -918,8 +1314,8 @@ ul, ol { list-style: none; }
     <p class="hero-details">
       Full-time · Online therapy only · Comprehensive benefits · Remote from anywhere in New York State
     </p>
-    <a href="#apply" class="hero-cta">
-      Apply Now <span class="arrow" aria-hidden="true">→</span>
+    <a href="#contact-now" class="hero-cta">
+      Get Started <span class="arrow" aria-hidden="true">→</span>
     </a>
   </div>
   <div class="hero-scroll-indicator" aria-hidden="true">
@@ -1226,22 +1622,142 @@ ul, ol { list-style: none; }
   </div>
 </section>
 
-<!-- Final CTA -->
-<section class="final-cta" id="apply">
-  <h2 class="final-cta-heading reveal">Ready to do the best clinical work of your career?</h2>
-  <p class="final-cta-text reveal">We are growing deliberately and looking for clinicians who hold themselves to a high standard. If that sounds like you, we want to hear from you.</p>
-  <a href="#apply" class="final-cta-btn reveal">Apply Now <span aria-hidden="true">→</span></a>
-  <a href="/limited-permit-mental-health-counseling-jobs-nyc/" class="final-cta-secondary reveal">Looking for a limited permit position? Apply here →</a>
+<!-- Contact Form -->
+<section class="contact-section" id="contact-now">
+  <div class="contact-inner">
+    <div class="section-label reveal" style="color:#1E4129;">Get Started</div>
+    <h2 class="contact-heading reveal">Get Started Today</h2>
+    <p class="contact-subtext reveal">We'd love to hear from you! After you submit the form, you'll receive an email with a link to book a screening call at your convenience. We're excited to help you on your journey!</p>
+    <form class="contact-form reveal" action="https://manhattanmentalhealthcounseling.com/contact/" method="GET">
+      <div class="form-group">
+        <label class="form-label" for="cf-name">Name *</label>
+        <input type="text" id="cf-name" name="name" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cf-email">Email *</label>
+        <input type="email" id="cf-email" name="email" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cf-phone">Phone *</label>
+        <input type="tel" id="cf-phone" name="phone" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cf-insurance">What is your insurance?</label>
+        <select id="cf-insurance" name="insurance" class="form-select">
+          <option value="" selected></option>
+          <option value="Aetna">Aetna</option>
+          <option value="Affinity">Affinity</option>
+          <option value="Cigna">Cigna</option>
+          <option value="Fidelis">Fidelis</option>
+          <option value="Healthfirst">Healthfirst</option>
+          <option value="Molina">Molina</option>
+          <option value="UnitedHealthcare">UnitedHealthcare</option>
+          <option value="Self-Pay">Self-Pay</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label class="form-label">What can we help with? *</label>
+        <div class="form-checkbox-grid">
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Anxiety"> Anxiety</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Depression"> Depression</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Eating Disorders"> Eating Disorders</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Mindfulness"> Mindfulness</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Phobias"> Phobias</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Grief"> Grief</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="ADHD"> ADHD</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Substance Addictions"> Substance Addictions</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Anger Management"> Anger Management</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Life Transitions"> Life Transitions</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Career Counseling"> Career Counseling</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Family Issues"> Family Issues</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Marriage Counseling"> Marriage Counseling</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Self Esteem"> Self Esteem</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Sleep or Insomnia"> Sleep or Insomnia</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Trauma"> Trauma</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="PTSD"> PTSD</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Work Stress"> Work Stress</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Burnout Issues"> Burnout Issues</label>
+          <label class="form-checkbox-label"><input type="checkbox" name="help" value="LGBTQ+"> LGBTQ+</label>
+        </div>
+      </div>
+      <div class="form-group full-width">
+        <label class="form-label" for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" class="form-textarea"></textarea>
+      </div>
+      <div class="form-group full-width">
+        <label class="form-label" for="cf-hear">How did you hear about Manhattan Mental Health Counseling?</label>
+        <select id="cf-hear" name="referral" class="form-select">
+          <option value="" selected></option>
+          <option value="Online Search">Online Search</option>
+          <option value="Client Referral">Client Referral</option>
+          <option value="Therapist Referral">Therapist Referral</option>
+          <option value="From my insurance">From my insurance</option>
+          <option value="Psychology Today">Psychology Today</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Facebook">Facebook</option>
+          <option value="Google Ads">Google Ads</option>
+          <option value="Email Newsletter">Email Newsletter</option>
+          <option value="Referral from a Friend or Family Member">Referral from a Friend or Family Member</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <p class="form-disclaimer">Disclaimer: By completing this form you agree to receive email and SMS communications from us.</p>
+        <button type="submit" class="form-submit">Submit <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </div>
 </section>
 
-<!-- Footer -->
+<!-- Footer (MMHC Standard) -->
 <footer class="footer">
-  <div class="footer-content">
-    <span class="footer-brand">Manhattan Mental Health Counseling</span>
-    <div class="footer-info">
-      <span>212-960-8626</span>
-      <span class="footer-divider" aria-hidden="true"></span>
-      <span>Online Therapy · New York State</span>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">Manhattan Mental Health Counseling</div>
+        <p class="footer-address">303 Fifth Avenue Suite 1108, New York, NY 10016</p>
+        <p class="footer-contact-line">Your Mental Health Matters - Call Us</p>
+        <a href="tel:2129608626" class="footer-phone">212-960-8626</a>
+        <p class="footer-hours">Monday - Thursday, 9:00am - 5:30pm<br>Friday, 9:00am - 5:00pm</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="https://manhattanmentalhealthcounseling.com/">Home</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/meet-all-therapists/">Meet The Team</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/insurance/">Insurance</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/anxiety-types-quiz/">Anxiety Types Quiz</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/blog/">Blog</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Careers</h4>
+        <ul class="footer-links">
+          <li><a href="https://manhattanmentalhealthcounseling.com/mental-health-counselor-jobs/">Licensed Therapists (LMHC)</a></li>
+          <li><a href="https://manhattanmentalhealthcounseling.com/limited-permit-mental-health-counseling-jobs-nyc/">Limited Permit Holders</a></li>
+        </ul>
+        <h4 class="footer-heading" style="margin-top:1.5rem;">Follow Us</h4>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/profile.php?id=100091266084293" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UC2IWeJd2PQlfubznnG8SMWg" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/manhattanmentalhealth/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 Manhattan Mental Health Counseling LLC</span>
+      <div class="footer-bottom-links">
+        <a href="https://manhattanmentalhealthcounseling.com/privacy-policy/">Privacy Notice</a>
+        <a href="https://manhattanmentalhealthcounseling.com/emergency-resources/">Emergency Resources</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -1324,15 +1840,48 @@ ul, ol { list-style: none; }
     });
   }
 
-  // ========== NAVIGATION VISIBILITY ==========
-  const nav = document.querySelector('.nav');
-  const hero = document.querySelector('.hero');
-  if (nav && hero) {
-    ScrollTrigger.create({
-      trigger: hero,
-      start: 'bottom top+=100',
-      onEnter: () => nav.classList.add('visible'),
-      onLeaveBack: () => nav.classList.remove('visible'),
+  // ========== STICKY NAV ==========
+  const mainNav = document.getElementById('mainNav');
+  const navSpacer = document.getElementById('navSpacer');
+  const topBar = document.querySelector('.top-bar');
+  if (mainNav && topBar) {
+    const stickyOffset = topBar.offsetHeight;
+    function checkSticky() {
+      if (window.scrollY > stickyOffset) {
+        if (!mainNav.classList.contains('sticky')) {
+          mainNav.classList.add('sticky');
+          navSpacer.classList.add('active');
+        }
+      } else {
+        mainNav.classList.remove('sticky');
+        navSpacer.classList.remove('active');
+      }
+    }
+    window.addEventListener('scroll', checkSticky, { passive: true });
+    checkSticky();
+  }
+
+  // ========== MOBILE NAV TOGGLE ==========
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    // Mobile dropdown toggle
+    navLinks.querySelectorAll(':scope > li').forEach(li => {
+      const dropdown = li.querySelector('.nav-dropdown');
+      if (dropdown) {
+        li.querySelector(':scope > a').addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            li.classList.toggle('dropdown-open');
+          }
+        });
+      }
     });
   }
 
@@ -1505,7 +2054,7 @@ ul, ol { list-style: none; }
 
   // ========== MAGNETIC BUTTON EFFECT ==========
   if (!prefersReducedMotion) {
-    const magneticBtns = document.querySelectorAll('.hero-cta, .final-cta-btn, .nav-cta');
+    const magneticBtns = document.querySelectorAll('.hero-cta, .form-submit, .nav-cta-btn');
     magneticBtns.forEach(btn => {
       btn.addEventListener('mousemove', (e) => {
         const rect = btn.getBoundingClientRect();
