@@ -764,131 +764,70 @@ ul, ol { list-style: none; }
   font-weight: 500;
 }
 
-/* ========== CONTACT FORM ========== */
-.contact-section {
-  padding: clamp(5rem, 10vw, 8rem) 2rem;
+/* ========== JOIN US / CTA SECTION ========== */
+.join-section {
+  text-align: center;
+  padding: clamp(6rem, 12vw, 10rem) 2rem;
   background: #FFFFFF;
   position: relative;
+  overflow: hidden;
 }
-.contact-inner {
-  max-width: 800px;
+.join-inner {
+  max-width: 700px;
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
-.contact-heading {
+.join-heading {
   font-family: 'Bitter', serif;
   font-weight: 700;
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: #1E4129;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
 }
-.contact-subtext {
+.join-text {
   font-family: 'Archivo', sans-serif;
-  font-size: 1.05rem;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
   line-height: 1.7;
   color: #2B2B2B;
+  margin-bottom: 1rem;
+}
+.join-subtext {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(43, 43, 43, 0.7);
   margin-bottom: 2.5rem;
-  max-width: 600px;
 }
-.contact-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-}
-@media (max-width: 640px) {
-  .contact-form { grid-template-columns: 1fr; }
-}
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.form-group.full-width { grid-column: 1 / -1; }
-.form-label {
-  font-family: 'Archivo', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #1E4129;
-  letter-spacing: 0.02em;
-}
-.form-input,
-.form-select,
-.form-textarea {
-  font-family: 'Archivo', sans-serif;
-  font-size: 0.95rem;
-  padding: 0.85rem 1rem;
-  border: 1.5px solid rgba(30, 65, 41, 0.15);
-  border-radius: 10px;
-  background: #FFFFFF;
-  color: #2B2B2B;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  outline: none;
-}
-.form-input:focus,
-.form-select:focus,
-.form-textarea:focus {
-  border-color: #A1E681;
-  box-shadow: 0 0 0 3px rgba(161, 230, 129, 0.15);
-}
-.form-textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-.form-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolyline points='2 4 6 8 10 4' fill='none' stroke='%231E4129' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  padding-right: 2.5rem;
-}
-.form-checkbox-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 0.5rem;
-}
-.form-checkbox-label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: 'Archivo', sans-serif;
-  font-size: 0.9rem;
-  color: #2B2B2B;
-  cursor: pointer;
-}
-.form-checkbox-label input[type="checkbox"] {
-  width: 16px; height: 16px;
-  accent-color: #A1E681;
-  cursor: pointer;
-}
-.form-disclaimer {
-  font-family: 'Archivo', sans-serif;
-  font-size: 0.8rem;
-  color: rgba(43, 43, 43, 0.5);
-  line-height: 1.5;
-  margin-top: 0.5rem;
-}
-.form-submit {
+.join-cta {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.75rem;
-  padding: 1rem 3rem;
+  padding: 1.1rem 3rem;
   background: #A1E681;
   color: #1E4129;
   font-family: 'Archivo', sans-serif;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   border-radius: 100px;
   cursor: pointer;
   border: none;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-  margin-top: 0.5rem;
 }
-.form-submit:hover {
-  transform: scale(1.04);
+.join-cta:hover {
+  transform: scale(1.06);
   box-shadow: 0 8px 40px rgba(161, 230, 129, 0.35);
 }
+.join-secondary {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: rgba(43, 43, 43, 0.5);
+  transition: color 0.3s ease;
+}
+.join-secondary:hover { color: #1E4129; }
 
 /* ========== FOOTER (MMHC STANDARD) ========== */
 .footer {
@@ -1636,90 +1575,14 @@ ul, ol { list-style: none; }
   </div>
 </section>
 
-<!-- Contact Form -->
-<section class="contact-section" id="contact-now">
-  <div class="contact-inner">
-    <h2 class="contact-heading reveal">Ready to do the best clinical work of your career?</h2>
-    <p class="contact-subtext reveal">We are growing deliberately and looking for clinicians who hold themselves to a high standard. If that sounds like you, we want to hear from you.</p>
-    <form class="contact-form reveal" action="https://manhattanmentalhealthcounseling.com/contact/" method="GET">
-      <div class="form-group">
-        <label class="form-label" for="cf-name">Name *</label>
-        <input type="text" id="cf-name" name="name" class="form-input" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="cf-email">Email *</label>
-        <input type="email" id="cf-email" name="email" class="form-input" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="cf-phone">Phone *</label>
-        <input type="tel" id="cf-phone" name="phone" class="form-input" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="cf-insurance">What is your insurance?</label>
-        <select id="cf-insurance" name="insurance" class="form-select">
-          <option value="" selected></option>
-          <option value="Aetna">Aetna</option>
-          <option value="Affinity">Affinity</option>
-          <option value="Cigna">Cigna</option>
-          <option value="Fidelis">Fidelis</option>
-          <option value="Healthfirst">Healthfirst</option>
-          <option value="Molina">Molina</option>
-          <option value="UnitedHealthcare">UnitedHealthcare</option>
-          <option value="Self-Pay">Self-Pay</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="form-group full-width">
-        <label class="form-label">What can we help with? *</label>
-        <div class="form-checkbox-grid">
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Anxiety"> Anxiety</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Depression"> Depression</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Eating Disorders"> Eating Disorders</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Mindfulness"> Mindfulness</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Phobias"> Phobias</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Grief"> Grief</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="ADHD"> ADHD</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Substance Addictions"> Substance Addictions</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Anger Management"> Anger Management</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Life Transitions"> Life Transitions</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Career Counseling"> Career Counseling</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Family Issues"> Family Issues</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Marriage Counseling"> Marriage Counseling</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Self Esteem"> Self Esteem</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Sleep or Insomnia"> Sleep or Insomnia</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Trauma"> Trauma</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="PTSD"> PTSD</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Work Stress"> Work Stress</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="Burnout Issues"> Burnout Issues</label>
-          <label class="form-checkbox-label"><input type="checkbox" name="help" value="LGBTQ+"> LGBTQ+</label>
-        </div>
-      </div>
-      <div class="form-group full-width">
-        <label class="form-label" for="cf-message">Message</label>
-        <textarea id="cf-message" name="message" class="form-textarea"></textarea>
-      </div>
-      <div class="form-group full-width">
-        <label class="form-label" for="cf-hear">How did you hear about Manhattan Mental Health Counseling?</label>
-        <select id="cf-hear" name="referral" class="form-select">
-          <option value="" selected></option>
-          <option value="Online Search">Online Search</option>
-          <option value="Client Referral">Client Referral</option>
-          <option value="Therapist Referral">Therapist Referral</option>
-          <option value="From my insurance">From my insurance</option>
-          <option value="Psychology Today">Psychology Today</option>
-          <option value="Instagram">Instagram</option>
-          <option value="Facebook">Facebook</option>
-          <option value="Google Ads">Google Ads</option>
-          <option value="Email Newsletter">Email Newsletter</option>
-          <option value="Referral from a Friend or Family Member">Referral from a Friend or Family Member</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="form-group full-width">
-        <p class="form-disclaimer">Disclaimer: By completing this form you agree to receive email and SMS communications from us.</p>
-        <button type="submit" class="form-submit">Submit <span aria-hidden="true">→</span></button>
-      </div>
-    </form>
+<!-- Join Us -->
+<section class="join-section" id="contact-now">
+  <div class="join-inner">
+    <h2 class="join-heading reveal">Ready to do the best clinical work of your career?</h2>
+    <p class="join-text reveal">We are growing deliberately and looking for clinicians who hold themselves to a high standard. If that sounds like you, we want to hear from you.</p>
+    <p class="join-subtext reveal">Interested in joining Manhattan Mental Health Counseling? We're building a multidisciplinary and compassionate therapy practice and we'd love for you to join.</p>
+    <a href="https://manhattanmentalhealthcounseling.com/contact/" class="join-cta reveal">Get In Touch <span aria-hidden="true">→</span></a>
+    <a href="https://manhattanmentalhealthcounseling.com/limited-permit-mental-health-counseling-jobs-nyc/" class="join-secondary reveal">Looking for a limited permit position? Apply here →</a>
   </div>
 </section>
 
@@ -2067,7 +1930,7 @@ ul, ol { list-style: none; }
 
   // ========== MAGNETIC BUTTON EFFECT ==========
   if (!prefersReducedMotion) {
-    const magneticBtns = document.querySelectorAll('.hero-cta, .form-submit, .nav-cta-btn');
+    const magneticBtns = document.querySelectorAll('.hero-cta, .join-cta, .nav-cta-btn');
     magneticBtns.forEach(btn => {
       btn.addEventListener('mousemove', (e) => {
         const rect = btn.getBoundingClientRect();
