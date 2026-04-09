@@ -3,8 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Careers — Manhattan Mental Health Counseling</title>
-<meta name="description" content="Join Manhattan Mental Health Counseling. Full-time online therapy positions for licensed clinicians in New York State. Comprehensive benefits, six-figure earning potential, and a clinical environment that makes you better.">
+<title>LMHC Jobs in New York | Remote Mental Health Counselor Careers | MMHC</title>
+<meta name="description" content="Full-time remote LMHC jobs across New York State. Comprehensive benefits including health, dental, vision, and retirement. AI-powered documentation, six-figure earning potential. Apply to Manhattan Mental Health Counseling.">
+
+<!-- JobPosting Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": "Licensed Mental Health Counselor (LMHC)",
+  "description": "Full-time remote LMHC position with Manhattan Mental Health Counseling. Online therapy practice serving adults across New York State. Comprehensive benefits, AI-powered documentation, peer consultation, path to clinical supervisor.",
+  "datePosted": "2026-04-09",
+  "employmentType": "FULL_TIME",
+  "jobLocationType": "TELECOMMUTE",
+  "applicantLocationRequirements": {
+    "@type": "State",
+    "name": "New York"
+  },
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "Manhattan Mental Health Counseling",
+    "sameAs": "https://manhattanmentalhealthcounseling.com",
+    "logo": "https://manhattanmentalhealthcounseling.com/wp-content/uploads/2024/10/MMHC-Logo-Dark.svg"
+  },
+  "jobBenefits": "Health insurance, dental, vision, retirement benefits, six-figure earning potential, AI-powered documentation, weekly peer consultation, clinical training",
+  "qualifications": "Licensed Mental Health Counselor (LMHC) in New York State, Master's degree in mental health counseling",
+  "responsibilities": "Full-time caseload of individual adult clients via online therapy, intake assessments, session documentation, weekly peer consultation",
+  "industry": "Mental Health Care"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -631,6 +658,171 @@ ul, ol { list-style: none; }
   border-radius: 50%;
 }
 
+/* ========== TESTIMONIALS ========== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+@media (max-width: 1024px) {
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(161, 230, 129, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(161, 230, 129, 0.25);
+}
+.testimonial-quote {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  margin-bottom: 1.25rem;
+}
+.testimonial-quote::before {
+  content: '\201C';
+  font-family: 'Bitter', serif;
+  font-size: 3rem;
+  color: rgba(161, 230, 129, 0.3);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.testimonial-author {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #A1E681;
+  letter-spacing: 0.02em;
+}
+
+/* ========== Q&A CALLOUT ========== */
+.qa-callout {
+  background: #FFFFFF;
+  border-left: 4px solid #A1E681;
+  border-radius: 0 16px 16px 0;
+  padding: 2rem 2.5rem;
+  margin-top: 2.5rem;
+  box-shadow: 0 4px 24px rgba(30, 65, 41, 0.06);
+}
+.qa-question {
+  font-family: 'Bitter', serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #1E4129;
+  margin-bottom: 0.75rem;
+}
+.qa-answer {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #2B2B2B;
+}
+
+/* ========== FAQ SECTION ========== */
+.faq-list {
+  max-width: 800px;
+  margin-top: 3rem;
+}
+.faq-item {
+  border-bottom: 1px solid rgba(161, 230, 129, 0.12);
+}
+.faq-question-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  gap: 1rem;
+  text-align: left;
+}
+.faq-question-btn h3 {
+  font-family: 'Bitter', serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+.faq-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(161, 230, 129, 0.12);
+  border-radius: 50%;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.faq-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: #A1E681;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background: rgba(161, 230, 129, 0.25);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease;
+}
+.faq-answer-inner {
+  padding: 0 0 1.5rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========== GEO SECTION ========== */
+.geo-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  max-width: 720px;
+  margin-bottom: 1.25rem;
+}
+.geo-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.geo-city {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1E4129;
+  background: rgba(161, 230, 129, 0.18);
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  border: 1px solid rgba(161, 230, 129, 0.15);
+}
+
 /* ========== REVEAL ANIMATIONS ========== */
 .reveal {
   opacity: 0;
@@ -812,6 +1004,28 @@ ul, ol { list-style: none; }
   </div>
 </section>
 
+<!-- What Our Therapists Say -->
+<section class="section section-bg-dark" id="testimonials">
+  <div class="section-inner">
+    <div class="section-label reveal">From Our Clinicians</div>
+    <h2 class="section-heading reveal" style="color:#FFFFFF;">What Our Therapists Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">The support and accessibility are unparalleled; clients frequently express their gratitude for our practice.</p>
+        <span class="testimonial-author">MMHC Clinician</span>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">I appreciate the flexibility, diverse clientele, and opportunities for professional growth.</p>
+        <span class="testimonial-author">MMHC Clinician</span>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">The practice is incredibly organized, client-centered, and has a heart.</p>
+        <span class="testimonial-author">MMHC Clinician</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Who Thrives Here -->
 <section class="section section-bg-white" id="who-thrives">
   <div class="section-inner">
@@ -821,6 +1035,10 @@ ul, ol { list-style: none; }
     <div class="thrives-text">
       <p class="reveal">You carry a full caseload and you want to. You show up to consultation prepared because you genuinely want the feedback. Your outcomes get measured and you welcome that because you know measurement makes you better.</p>
       <p class="reveal">You want to become a stronger therapist next year than you are right now, and you want to work alongside people who hold themselves to that same bar.</p>
+    </div>
+    <div class="qa-callout reveal">
+      <p class="qa-question">What kind of therapist does well at MMHC?</p>
+      <p class="qa-answer">Clinicians who want structured clinical growth, measurement-informed feedback, and a team that holds a high bar.</p>
     </div>
   </div>
 </section>
@@ -871,8 +1089,8 @@ ul, ol { list-style: none; }
     <h2 class="section-heading reveal">About Manhattan Mental Health Counseling</h2>
     <div class="about-content">
       <div class="about-text">
-        <p class="reveal">Over 80 licensed clinicians. In-network with major insurance plans. Serving adults across New York State dealing with anxiety, depression, trauma, LGBTQ+ concerns, self-esteem, work stress, and relationship difficulties.</p>
-        <p class="reveal">We believe access to excellent therapy should not depend on income. That belief drives how we hire, how we train, and how we hold ourselves accountable to clinical outcomes.</p>
+        <p class="reveal">Manhattan Mental Health Counseling is a fully remote, in-network online therapy practice with over 80 licensed mental health counselors serving adults across New York State. Manhattan Mental Health Counseling is one of the largest insurance-accepting online therapy practices in New York State.</p>
+        <p class="reveal">We serve adults dealing with anxiety, depression, trauma, LGBTQ+ concerns, self-esteem, work stress, and relationship difficulties. We believe access to excellent therapy should not depend on income. That belief drives how we hire, how we train, and how we hold ourselves accountable to clinical outcomes.</p>
       </div>
       <div class="about-stat-block">
         <div class="about-stat reveal-right">
@@ -887,6 +1105,106 @@ ul, ol { list-style: none; }
           <div class="about-stat-number">100%</div>
           <div class="about-stat-label">Online therapy</div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEO Section -->
+<section class="section section-bg-white" id="locations">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:#1E4129;">Where We Hire</div>
+    <h2 class="section-heading reveal">Remote LMHC Jobs Across New York State</h2>
+    <p class="geo-text reveal">We hire licensed mental health counselors across all of New York State. Whether you are based in New York City, Rochester, Buffalo, Albany, Syracuse, or anywhere in between, this is a fully remote position. You practice online therapy from wherever you are in NYS.</p>
+    <p class="geo-text reveal">All you need is a quiet, private space and a New York State LMHC license. Your location does not limit your caseload, your earning potential, or your access to peer consultation and training.</p>
+    <div class="geo-cities reveal">
+      <span class="geo-city">New York City</span>
+      <span class="geo-city">Rochester</span>
+      <span class="geo-city">Buffalo</span>
+      <span class="geo-city">Albany</span>
+      <span class="geo-city">Syracuse</span>
+      <span class="geo-city">Long Island</span>
+      <span class="geo-city">Westchester</span>
+      <span class="geo-city">Hudson Valley</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-bg-dark" id="faq">
+  <div class="section-inner">
+    <div class="section-label reveal">Common Questions</div>
+    <h2 class="section-heading reveal" style="color:#FFFFFF;">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>Is this a remote position?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. This is a fully remote LMHC position. You practice online therapy from a private, quiet space anywhere in New York State.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>Do I need to be located in New York City?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">No. LMHCs anywhere in New York State are eligible, including Rochester, Buffalo, Albany, Syracuse, Long Island, Westchester, Hudson Valley, and all other regions.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>Is this a full-time or part-time position?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Full-time only. We are looking for clinicians who want to commit to a full caseload and grow within the practice.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>What benefits are included?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Health insurance (including outpatient mental health coverage), dental, vision, retirement benefits, AI-powered documentation, weekly peer consultation, ongoing clinical training, and access to specialized modalities including EMDR.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>What is the earning potential?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Clinicians who commit to a full caseload have six-figure earning potential at MMHC.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>Do I need to use AI for my clinical notes?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">AI-powered tools handle formatting and structure around your documentation. They do not touch your clinical judgment, your conceptualization, or your voice. You write the notes. The system handles the admin.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>Can I become a clinical supervisor at MMHC?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. There is a real path from clinician to clinical supervisor within the practice. Eligible clinicians supervise limited permit holders with additional compensation.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>What license do I need?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">You must hold an active LMHC license in New York State. A master's degree in mental health counseling is required. LMHC-D is a plus.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>What does peer consultation look like?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Weekly, structured clinical discussions where your colleagues challenge your case conceptualization. This is not a check-the-box exercise. Clinicians here consistently say consultation is where they grow the most.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question-btn" aria-expanded="false">
+          <h3>What insurance plans does MMHC accept?</h3>
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">MMHC is in-network with major insurance plans in New York State. We believe access to excellent therapy should not depend on income.</div></div>
       </div>
     </div>
   </div>
@@ -1147,6 +1465,27 @@ ul, ol { list-style: none; }
       el.style.transform = 'none';
     });
   }
+
+  // ========== FAQ ACCORDION ==========
+  document.querySelectorAll('.faq-question-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-answer').style.maxHeight = '0';
+        openItem.querySelector('.faq-question-btn').setAttribute('aria-expanded', 'false');
+      });
+      // Open clicked (if it was closed)
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 
   // ========== MAGNETIC BUTTON EFFECT ==========
   if (!prefersReducedMotion) {
